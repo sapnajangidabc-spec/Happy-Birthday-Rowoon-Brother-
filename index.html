@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Grandpa 🎉</title><style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  color: white;
+}
+
+h1 { margin-top: 60px; }
+.button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+}
+
+#surprise { display: none; padding: 20px; }
+
+.cake { font-size: 70px; cursor: pointer; margin-top: 20px; }
+
+.balloons {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1;
+}
+
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  width: 30px;
+  height: 40px;
+  border-radius: 50%;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-100vh); }
+}
+
+</style></head><body><div class="balloons" id="balloons"></div><h1>🎉 Happy Birthday Grandpa 🎉</h1>
+<p>Click below for surprise 💖</p><button class="button" onclick="start()">Open 🎁</button>
+
+<div id="surprise">
+  <p id="msg"></p>  <div class="cake" onclick="cakeClick()">🎂</div>
+  <p>Tap cake 🎂</p>  <div id="quiz" style="display:none;">
+    <p>Who is more annoying? 😆</p>
+    <button onclick="ans(true)">You</button>
+    <button onclick="ans(false)">Me</button>
+    <p id="result"></p>
+  </div>
+</div><script>
+
+// balloons
+let colors = ['red','yellow','blue','purple','pink'];
+for(let i=0;i<20;i++){
+ let b=document.createElement('div');
+ b.className='balloon';
+ b.style.left=Math.random()*100+'%';
+ b.style.background=colors[Math.floor(Math.random()*colors.length)];
+ document.getElementById('balloons').appendChild(b);
+}
+
+// message
+let text = `Grandpa... 💕\n\nThank you for being in my life 🥺\n\nI still remember when I called you mouse 😂 and now you are my Grandpa 💖\n\nYou are my support system and favorite person 😌\n\nStay happy always ✨`;
+
+let i=0;
+function type(){
+ if(i<text.length){
+  document.getElementById('msg').innerHTML += text[i]==='\n'?'<br>':text[i];
+  i++;
+  setTimeout(type,30);
+ } else {
+  document.getElementById('quiz').style.display='block';
+ }
+}
+
+function start(){
+ document.getElementById('surprise').style.display='block';
+ type();
+}
+
+function cakeClick(){
+ alert('🎉 Party Time!!!');
+}
+
+function ans(correct){
+ let r=document.getElementById('result');
+ if(correct) r.innerHTML='😂 Obviously you!';
+ else r.innerHTML='😏 Liar!';
+}
+
+</script></body>
+</html>
